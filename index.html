@@ -7,7 +7,7 @@
   <title>Shaunak Ganorkar – Cybersecurity Leader, CVE Researcher &amp; GRC</title>
   <meta name="description" content="Shaunak Ganorkar: cybersecurity leader with nearly a decade in vulnerability research, GRC and privacy. 9 published CVEs, ISO 27001/27701/22301 Lead Auditor, building AI-powered compliance tools." />
   <meta name="author" content="Shaunak Ganorkar" />
-  <meta name="theme-color" content="#2e7d32" />
+  <meta name="theme-color" content="#0E1512" />
   <link rel="canonical" href="https://shaunak.ganorkar.com/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E🛡️%3C/text%3E%3C/svg%3E">
 
@@ -52,458 +52,303 @@
   <!-- ========== Fonts ========== -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <!-- ========== Base Styles (no build tools) ========== -->
+  <!-- ========== Styles (no build tools) ========== -->
   <style>
     :root {
-      /* Light theme palette */
-      --bg: #f7f9fb;        /* page background */
-      --surface: #ffffff;   /* cards/header surface */
-      --text: #0f1720;      /* primary text */
-      --muted: #52606e;     /* muted slate (AA contrast on white and bg) */
-      --brand: #2e7d32;     /* lush grass green (darker) */
-      --brand-dark: #1b5e20;
-      --brand-2: #66bb6a;   /* moss green accent */
-      --ring: rgba(46,125,50,0.35);
-      --border: #e5e9ef;
+      --ink: #0E1512;      /* dark bands, primary text */
+      --ink-2: #121B17;    /* stat tiles */
+      --line-dark: #26332C;
+      --paper: #F5F6F2;    /* page background */
+      --surface: #FFFFFF;
+      --line: #E2E6DF;
+      --soft: #EEF1EC;
+      --muted: #4A5750;
+      --muted-2: #55625B;
+      --on-dark: #E8EEE9;
+      --on-dark-muted: #B8C4BC;
+      --mint: #7EE2A0;     /* accent on dark */
+      --green: #1B6E35;    /* accent on light */
+      --display: 'Space Grotesk', Inter, system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
-    body {
-      margin: 0;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      overflow-wrap: break-word;
-    }
-    img { max-width: 100%; height: auto; }
-    a { color: var(--brand); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    a:focus-visible, .btn:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 10px; }
-    .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--surface); padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; overflow-wrap: break-word; }
+    a { color: var(--green); }
+    a:hover { color: #0E4A22; }
+    a:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 4px; }
+    .skip-link { position: absolute; left: -9999px; top: 8px; background: var(--mint); color: var(--ink); padding: 10px 16px; border-radius: 8px; z-index: 10; font-weight: 600; }
     .skip-link:focus { left: 8px; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
-    header {
-      position: sticky; top: 0; backdrop-filter: blur(8px);
-      background: var(--surface); border-bottom: 1px solid var(--border); z-index: 20;
-    }
-    .header-inner { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding-top: 16px; padding-bottom: 16px; }
-    .brand { display: flex; gap: 14px; align-items: center; min-width: 0; }
-    .logo { flex: none; width: 42px; height: 42px; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.05) inset; }
-    .logo img { width: 42px; height: 42px; object-fit: cover; }
-    .title { line-height: 1.1; margin: 0; font-size: 20px; font-weight: 700; }
-    .subtitle { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
-    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
-    nav a { display: inline-block; padding: 10px 12px; border-radius: 10px; }
-    nav a:hover { background: var(--bg); text-decoration: none; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+    .dark { background: var(--ink); color: var(--on-dark); }
+    .eyebrow { font: 500 13px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin: 0 0 14px; }
+    .dark .eyebrow { color: var(--mint); }
+    h1, h2, h3 { font-family: var(--display); margin: 0; }
+    .h2 { font-weight: 600; font-size: 40px; line-height: 1.1; letter-spacing: -.02em; }
+    .lead { margin: 16px 0 0; color: var(--muted); max-width: 680px; }
+    section.block { padding-top: 72px; padding-bottom: 40px; }
 
-    /* ========== Hero ========== */
-    .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center; padding: 42px 0 18px; }
-    .hero h1 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.02em; }
-    .hero p { color: var(--muted); font-size: 16px; line-height: 1.6; }
-    .cta { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; }
-    .btn.primary { background: linear-gradient(180deg, var(--brand), var(--brand-dark)); border-color: var(--brand-dark); color: #fff; }
-    .btn:hover { filter: brightness(1.05); text-decoration: none; }
+    /* Header */
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; padding-bottom: 22px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--on-dark); font: 600 18px/1 var(--display); }
+    .brand:hover { color: #fff; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; }
+    nav a { color: #C9D3CC; text-decoration: none; display: inline-block; padding: 10px 0; }
+    nav a:hover { color: #fff; }
+    nav a.accent { color: var(--mint); }
 
-    /* ========== Sections / Cards ========== */
-    section { padding: 26px 0; }
-    .section-title { font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
-    .subsection-title { font-size: 15px; color: var(--muted); margin: 22px 0 10px; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; transition: transform .15s ease, box-shadow .15s ease; }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
-    .card h3 { margin: 4px 0 6px; font-size: 18px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-    .card ul { margin: 6px 0 0 18px; padding: 0; color: var(--muted); font-size: 14px; }
-    .card .more { margin-top: 10px; }
-    .card .links { margin-top: 8px; }
-    .pill { display: inline-block; padding: 4px 8px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; color: var(--muted); margin: 6px 6px 0 0; }
-    a.pill { color: var(--brand); }
-    .muted { color: var(--muted); }
+    /* Hero */
+    .hero { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end; padding-top: 88px; padding-bottom: 96px; }
+    .hero-main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+    .hero h1 { font-weight: 600; font-size: 64px; line-height: 1.04; letter-spacing: -.03em; color: #fff; }
+    .hero p.intro { margin: 0; font-size: 19px; color: var(--on-dark-muted); max-width: 640px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-block; text-decoration: none; font-weight: 500; padding: 14px 22px; border-radius: 10px; border: 1px solid #3A4A41; color: var(--on-dark); }
+    .btn:hover { border-color: var(--mint); color: #fff; }
+    .btn.primary { background: var(--mint); border-color: var(--mint); color: var(--ink); font-weight: 600; }
+    .btn.primary:hover { background: #9BEBB6; color: var(--ink); }
+    .stats { flex: 1 1 300px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark); border-radius: 16px; overflow: hidden; margin: 0; }
+    .stats div { background: var(--ink-2); padding: 24px; }
+    .stats dd { margin: 0; font: 600 44px/1 var(--display); color: #fff; }
+    .stats dt { font-size: 14px; color: #9FAEA5; margin-top: 8px; }
+    .stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 
-    /* ========== Timeline ========== */
-    .timeline { border-left: 2px solid var(--border); margin-left: 10px; padding-left: 18px; }
-    .titem { margin: 14px 0 22px; }
-    .titem h3 { margin: 0; font-size: 16px; }
-    .titem small { color: var(--muted); }
-    .titem p, .titem ul { color: var(--muted); }
+    /* Focus strip */
+    .focus { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .focus .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; padding-top: 22px; padding-bottom: 22px; font-size: 15px; color: #3D4A43; }
+    .focus .label { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted-2); }
 
-    /* ========== Footer ========== */
-    footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; margin-top: 30px; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 18px; }
+    /* Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 40px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+    .card h3 { font-weight: 600; font-size: 21px; line-height: 1.25; }
+    .card p, .card li { margin: 0; color: var(--muted); font-size: 15px; }
+    .card ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+    .card .eyebrow { margin: 0; }
+    .card .more { margin-top: auto; font-weight: 600; font-size: 15px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font: 500 12px/1 var(--mono); color: #3D4A43; background: var(--soft); border-radius: 999px; padding: 7px 11px; }
 
-    /* ========== Responsive ========== */
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; }
-      .grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 640px) {
-      .container { padding: 16px; }
-      .header-inner { grid-template-columns: 1fr; gap: 6px; padding-top: 10px; padding-bottom: 6px; }
-      nav { min-width: 0; }
-      nav ul { margin: 0 -10px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-      nav ul::-webkit-scrollbar { display: none; }
-      nav a { padding: 8px 10px; white-space: nowrap; font-size: 15px; }
-      .subtitle { font-size: 12px; }
-      .grid { grid-template-columns: 1fr; }
-      .hero { padding-top: 20px; }
-      .timeline { margin-left: 4px; padding-left: 14px; }
-      html { scroll-padding-top: 130px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .card, .card:hover { transition: none; transform: none; }
+    /* CVE table */
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+    .section-head a { font-weight: 600; font-size: 15px; padding: 10px 0; }
+    .cves { list-style: none; margin: 32px 0 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .cves li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 18px 24px; border-bottom: 1px solid var(--soft); }
+    .cves li:last-child { border-bottom: 0; }
+    .cve-id { font: 500 14px/1.4 var(--mono); width: 150px; }
+    .cve-vendor { font: 500 12px/1 var(--mono); color: #3D4A43; background: var(--soft); border-radius: 999px; padding: 6px 10px; width: 92px; text-align: center; }
+    .cve-desc { flex: 1 1 320px; min-width: 0; font-size: 15px; color: #3D4A43; }
+    .cve-links { display: flex; gap: 16px; font-size: 14px; font-weight: 600; }
+    .cve-links a { padding: 6px 0; }
+    code { font-family: var(--mono); font-size: .92em; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+
+    /* Experience */
+    .timeline { margin-top: 40px; border-bottom: 1px solid var(--line); }
+    .role { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
+    .role .when { font: 500 14px/1.5 var(--mono); color: var(--muted-2); }
+    .role.current .when { color: var(--green); }
+    .role h3 { font-weight: 600; font-size: 20px; line-height: 1.3; }
+    .role .also { margin: 6px 0 0; font: 500 14px/1.5 var(--mono); color: var(--green); }
+    .role p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+    .role ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; display: grid; gap: 6px; }
+
+    /* Contact */
+    .contact { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 40px; padding-top: 88px; padding-bottom: 88px; }
+    .contact h2 { font-weight: 600; font-size: 48px; line-height: 1.08; letter-spacing: -.02em; color: #fff; }
+    .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 24px; padding-bottom: 32px; border-top: 1px solid var(--line-dark); font-size: 14px; color: #9FAEA5; }
+
+    @media (max-width: 720px) {
+      .wrap { padding: 0 20px; }
+      .hero { padding-top: 56px; padding-bottom: 64px; gap: 40px; }
+      .hero h1 { font-size: 42px; }
+      .h2 { font-size: 30px; }
+      .contact h2 { font-size: 34px; }
+      .role { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .cve-id, .cve-vendor { width: auto; }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ========== Header ========== -->
-  <header>
-    <div class="container header-inner">
-      <div class="brand">
-        <div class="logo"><img src="https://cybermaya.in/assets/images/Post-0.png" alt="" width="42" height="42"></div>
-        <div>
-          <p class="title">Shaunak Ganorkar</p>
-          <p class="subtitle">Cybersecurity Leader | CVE Researcher | GRC and Privacy | AI-Compliance</p>
-        </div>
-      </div>
+  <!-- ========== Header + Hero ========== -->
+  <header class="dark">
+    <div class="wrap topbar">
+      <a class="brand" href="#main">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7EE2A0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        Shaunak Ganorkar
+      </a>
       <nav aria-label="Main">
         <ul>
-          <li><a href="#projects">Projects</a></li>
+          <li><a href="#work">Work</a></li>
           <li><a href="#research">Research</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#talks">Talks</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a class="accent" href="#contact">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- ========== Hero ========== -->
-  <main id="main" class="container">
-    <section class="hero" aria-labelledby="hero-title">
-      <div>
-        <h1 id="hero-title">
-          Building trust in the digital world – through research, compliance, and community.
-        </h1>
-        <p>
-          I’m Shaunak – curious, hands-on, and always searching for the why behind the what in cybersecurity. With nearly a decade in information security, I bridge technical vulnerability research, GRC strategy, and business leadership: from discovering and publishing CVEs in IoT firmware, to running ISO internal and external audits, to leading sales and growth for security companies.
-        </p>
-        <p>
-          I build communities and products that make security practical and accessible, from malware research to large-scale CTFs, and from ISO programs to AI-assisted compliance. At heart, I want to leave things better than I found them – teams, platforms, and the next generation of infosec professionals.
-        </p>
-        <div class="cta">
-          <a class="btn primary" href="https://github.com/shaunakganorkar" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="/Shaunak-Ganorkar-Resume.pdf" type="application/pdf">Download Résumé (PDF)</a>
-          <a class="btn" href="#contact">Get in touch</a>
-        </div>
-      </div>
-      <aside class="card" style="display:grid;gap:10px" aria-label="At a glance">
-        <div>
-          <strong>Focus</strong>
-          <div>
-            <span class="pill">Privacy &amp; Digital Trust</span>
-            <span class="pill">Firmware &amp; IoT</span>
-            <span class="pill">GRC &amp; ISO Audits</span>
-            <span class="pill">AI + Compliance</span>
-            <span class="pill">CTF Programs</span>
+  <main id="main">
+    <section class="dark" aria-labelledby="hero-title">
+      <div class="wrap hero">
+        <div class="hero-main">
+          <p class="eyebrow" style="margin:0">AVP · Head of GRC · Data Protection Officer · Payatu</p>
+          <h1 id="hero-title">Building trust in the digital world, through research, compliance and community.</h1>
+          <p class="intro">I’m Shaunak. With nearly a decade in information security, I bridge hands-on vulnerability research, GRC strategy and business leadership: finding CVEs in IoT firmware, running ISO audits, leading privacy as a DPO, and building tools that make compliance practical.</p>
+          <div class="btns">
+            <a class="btn primary" href="#contact">Get in touch</a>
+            <a class="btn" href="/Shaunak-Ganorkar-Resume.pdf" type="application/pdf">Download résumé (PDF)</a>
+            <a class="btn" href="https://github.com/shaunakganorkar" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
-        <div>
-          <strong>Currently</strong>
-          <p>AVP – Business Strategy &amp; Growth, Head of GRC and Data Protection Officer (DPO) at Payatu Security Consulting • Freelance ISO auditing • Building Auditify.one</p>
-        </div>
-        <div>
-          <strong>Highlights</strong>
-          <ul>
-            <li>9 published CVEs across Reolink, D-Link and Tenda devices</li>
-            <li>ISO 27001, 27701, 22301 &amp; 20000 Lead Auditor; DCDPO; ISC2 Certified in Cybersecurity</li>
-            <li>Prototyping AI with ISO frameworks for practical audits</li>
-            <li>Driving programs, growth and client success within organizations</li>
-          </ul>
-        </div>
-      </aside>
+        <dl class="stats" aria-label="At a glance">
+          <div><dt>Published CVEs</dt><dd>9</dd></div>
+          <div><dt>Years in infosec</dt><dd>9+</dd></div>
+          <div><dt>ISO lead auditor certs</dt><dd>4</dd></div>
+          <div><dt>Research papers</dt><dd>3</dd></div>
+        </dl>
+      </div>
     </section>
 
-    <!-- ===== SECTION BREAK: Projects ===== -->
-    <section id="projects" aria-labelledby="projects-title">
-      <h2 class="section-title" id="projects-title">Featured Projects</h2>
+    <div class="focus">
+      <div class="wrap">
+        <span class="label">Focus</span>
+        <span>Privacy &amp; digital trust</span><span>Firmware &amp; IoT security</span><span>GRC &amp; ISO audits</span><span>AI-assisted compliance</span><span>CTF programs</span>
+      </div>
+    </div>
+
+    <!-- ===== Work ===== -->
+    <section id="work" class="wrap block" aria-labelledby="work-title" style="padding-top:96px">
+      <p class="eyebrow">Selected work</p>
+      <h2 class="h2" id="work-title">Things I’m building</h2>
       <div class="grid">
         <article class="card">
           <h3>Auditify.one</h3>
-          <p>An AI-powered compliance automation platform designed for ISO audits. Auditify simplifies audit workflows by analyzing documents, auto-generating missing ones, and embedding AI insights directly into each clause. With dashboards and visualizations, it helps auditors complete audits faster and with greater confidence.</p>
-          <div>
-            <span class="pill">Agentic AI</span><span class="pill">OpenAI</span><span class="pill">ISO 27001</span>
-          </div>
-          <p class="more"><a href="https://join.auditify.one/" target="_blank" rel="noopener">Visit Auditify.one →</a></p>
+          <p>AI-powered compliance automation for ISO audits. It analyses documents, auto-generates missing ones and embeds AI insight into each clause, with dashboards that help auditors finish faster and with more confidence.</p>
+          <div class="tags"><span class="tag">Agentic AI</span><span class="tag">OpenAI</span><span class="tag">ISO 27001</span></div>
+          <a class="more" href="https://join.auditify.one/" target="_blank" rel="noopener">Visit Auditify.one →</a>
         </article>
         <article class="card">
           <h3>CyberMaya</h3>
-          <p>An independent cybersecurity initiative blending technical depth with cultural storytelling. CyberMaya makes firmware analysis, privacy, and compliance topics accessible through narrative explainers, research insights, and philosophical analogies – helping audiences see cybersecurity as a path to digital trust.</p>
-          <div>
-            <span class="pill">Writing</span><span class="pill">Threat Intel</span><span class="pill">Privacy</span>
-          </div>
-          <p class="more"><a href="https://www.cybermaya.in" target="_blank" rel="noopener">Visit CyberMaya →</a></p>
-        </article>
-        <article class="card">
-          <h3>Firmware CVE Research</h3>
-          <p>Static and emulation-based analysis of IoT device firmware, followed by responsible disclosure and public write-ups. Targets so far include D-Link, Tenda and Reolink devices, resulting in 9 published CVEs.</p>
-          <div>
-            <span class="pill">Binwalk</span><span class="pill">QEMU</span><span class="pill">CWE Mapping</span>
-          </div>
-          <p class="more"><a href="https://cybermaya.in/categories/research/" target="_blank" rel="noopener">Read research notes →</a></p>
+          <p>An independent cybersecurity initiative blending technical depth with cultural storytelling: firmware analysis, privacy and compliance made accessible through narrative explainers, research insights and philosophical analogies.</p>
+          <div class="tags"><span class="tag">Writing</span><span class="tag">Threat intel</span><span class="tag">Privacy</span></div>
+          <a class="more" href="https://www.cybermaya.in" target="_blank" rel="noopener">Visit CyberMaya →</a>
         </article>
         <article class="card">
           <h3>SBOMedical</h3>
-          <p>A lightweight framework to analyze firmware/software packages and generate SBOMs (Software Bill of Materials) enriched with vulnerability scanning (Grype, Trivy), compliance checks, and exportable security reports. Designed for medical/IoT device ecosystems where trust and transparency are critical.</p>
-          <div>
-            <span class="pill">SBOM</span><span class="pill">Vulnerability Scanning</span>
-          </div>
-          <!-- TODO: the old link pointed to Post-38, which is the air-purifier write-up. Add the correct SBOMedical link here. -->
+          <p>A lightweight framework that analyses firmware and software packages and generates SBOMs enriched with vulnerability scanning (Grype, Trivy), compliance checks and exportable reports, built for medical and IoT ecosystems where trust is critical.</p>
+          <div class="tags"><span class="tag">SBOM</span><span class="tag">Vulnerability scanning</span></div>
+          <!-- TODO: add the correct SBOMedical link here (the old one pointed to the air-purifier write-up). -->
         </article>
       </div>
     </section>
 
-    <!-- ===== SECTION BREAK: Research ===== -->
-    <section id="research" aria-labelledby="research-title">
-      <h2 class="section-title" id="research-title">Research, Publications &amp; Patents</h2>
-      <h3 class="subsection-title">Published CVEs (9)</h3>
-      <div class="grid">
-        <article class="card">
-          <h3>CVE-2025-60855</h3>
-          <p>Improper firmware signature verification in Reolink Video Doorbell Wi-Fi allows unsigned firmware images to be installed, leading to arbitrary code execution and persistent device compromise.</p>
-          <p class="links">
-            <a href="https://www.cve.org/CVERecord?id=CVE-2025-60855" target="_blank" rel="noopener" class="pill">CVE.org</a>
-            <a href="https://cybermaya.in/posts/Post-45/" target="_blank" rel="noopener" class="pill">Write-up</a>
-          </p>
-        </article>
-        <article class="card">
-          <h3>CVE-2025-60856</h3>
-          <p>Unsecured UART service mode in Reolink Video Doorbell Wi-Fi spawns a root shell on the serial interface, enabling attackers with physical access to gain unrestricted root privileges.</p>
-          <p class="links">
-            <a href="https://www.cve.org/CVERecord?id=CVE-2025-60856" target="_blank" rel="noopener" class="pill">CVE.org</a>
-            <a href="https://cybermaya.in/posts/Post-46/" target="_blank" rel="noopener" class="pill">Write-up</a>
-          </p>
-        </article>
-        <article class="card">
-          <h3>CVE-2025-60858</h3>
-          <p>Reolink Video Doorbell Wi-Fi transmits and stores DDNS credentials in plaintext, exposing sensitive account information to interception and unauthorized configuration changes.</p>
-          <p class="links">
-            <a href="https://www.cve.org/CVERecord?id=CVE-2025-60858" target="_blank" rel="noopener" class="pill">CVE.org</a>
-            <a href="https://cybermaya.in/posts/Post-47/" target="_blank" rel="noopener" class="pill">Write-up</a>
-          </p>
-        </article>
-        <article class="card">
-          <h3>CVE-2025-55581</h3>
-          <p>Persistent root-level access via insecure watchdog handling in D-Link DCS-825L firmware, allowing attackers to maintain privileged access even after reboots.</p>
-          <p class="links">
-            <a href="https://www.cve.org/CVERecord?id=CVE-2025-55581" target="_blank" rel="noopener" class="pill">CVE.org</a>
-            <a href="https://cybermaya.in/posts/Post-42/" target="_blank" rel="noopener" class="pill">Write-up</a>
-          </p>
-        </article>
-        <article class="card">
-          <h3>CVE-2025-55582</h3>
-          <p>Insecure file permissions in D-Link DCS-825L firmware enabling local privilege escalation to root from lower-privileged users.</p>
-          <p class="links">
-            <a href="https://www.cve.org/CVERecord?id=CVE-2025-55582" target="_blank" rel="noopener" class="pill">CVE.org</a>
-            <a href="https://cybermaya.in/posts/Post-43/" target="_blank" rel="noopener" class="pill">Write-up</a>
-          </p>
-        </article>
-        <article class="card">
-          <h3>CVE-2025-55583</h3>
-          <p>Critical unauthenticated command injection in D-Link DIR-868L B1 permitting remote root compromise without credentials.</p>
-          <p class="links">
-            <a href="https://www.cve.org/CVERecord?id=CVE-2025-55583" target="_blank" rel="noopener" class="pill">CVE.org</a>
-            <a href="https://cybermaya.in/posts/Post-44/" target="_blank" rel="noopener" class="pill">Write-up</a>
-          </p>
-        </article>
-        <article class="card">
-          <h3>CVE-2025-45784</h3>
-          <p>Hardcoded password logging in D-Link DPH-400S/SE firmware exposing sensitive credentials.</p>
-          <p class="links">
-            <a href="https://www.cve.org/CVERecord?id=CVE-2025-45784" target="_blank" rel="noopener" class="pill">CVE.org</a>
-            <a href="https://cybermaya.in/posts/Post-37/" target="_blank" rel="noopener" class="pill">Write-up</a>
-          </p>
-        </article>
-        <article class="card">
-          <h3>CVE-2025-52363</h3>
-          <p>Hardcoded root password in Tenda CP3 Pro firmware, enabling attackers to bypass authentication entirely.</p>
-          <p class="links">
-            <a href="https://www.cve.org/CVERecord?id=CVE-2025-52363" target="_blank" rel="noopener" class="pill">CVE.org</a>
-            <a href="https://cybermaya.in/posts/Post-39/" target="_blank" rel="noopener" class="pill">Write-up</a>
-          </p>
-        </article>
-        <article class="card">
-          <h3>CVE-2025-52364</h3>
-          <p>Insecure Telnet startup via <code>eth.sh</code> in Tenda CP3 Pro firmware, exposing an unencrypted root shell on port 23.</p>
-          <p class="links">
-            <a href="https://www.cve.org/CVERecord?id=CVE-2025-52364" target="_blank" rel="noopener" class="pill">CVE.org</a>
-            <a href="https://cybermaya.in/posts/Post-40/" target="_blank" rel="noopener" class="pill">Write-up</a>
-          </p>
-        </article>
+    <!-- ===== Research ===== -->
+    <section id="research" class="wrap block" aria-labelledby="research-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Vulnerability research</p>
+          <h2 class="h2" id="research-title">9 CVEs across Reolink, D-Link and Tenda</h2>
+        </div>
+        <a href="https://cybermaya.in/categories/research/" target="_blank" rel="noopener">All write-ups →</a>
       </div>
+      <p class="lead">Static and emulation-based analysis of IoT firmware with Binwalk and QEMU, mapped to CWEs, disclosed responsibly and written up in public.</p>
+      <ul class="cves">
+        <li><span class="cve-id">CVE-2025-60855</span><span class="cve-vendor">Reolink</span><span class="cve-desc">Improper firmware signature verification in the Video Doorbell Wi-Fi lets unsigned images install, leading to code execution and persistent compromise.</span><span class="cve-links"><a href="https://www.cve.org/CVERecord?id=CVE-2025-60855" target="_blank" rel="noopener" aria-label="CVE-2025-60855 on CVE.org">CVE.org</a><a href="https://cybermaya.in/posts/Post-45/" target="_blank" rel="noopener" aria-label="CVE-2025-60855 write-up">Write-up</a></span></li>
+        <li><span class="cve-id">CVE-2025-60856</span><span class="cve-vendor">Reolink</span><span class="cve-desc">Unsecured UART service mode in the Video Doorbell Wi-Fi spawns a root shell on the serial interface.</span><span class="cve-links"><a href="https://www.cve.org/CVERecord?id=CVE-2025-60856" target="_blank" rel="noopener" aria-label="CVE-2025-60856 on CVE.org">CVE.org</a><a href="https://cybermaya.in/posts/Post-46/" target="_blank" rel="noopener" aria-label="CVE-2025-60856 write-up">Write-up</a></span></li>
+        <li><span class="cve-id">CVE-2025-60858</span><span class="cve-vendor">Reolink</span><span class="cve-desc">The Video Doorbell Wi-Fi transmits and stores DDNS credentials in plaintext.</span><span class="cve-links"><a href="https://www.cve.org/CVERecord?id=CVE-2025-60858" target="_blank" rel="noopener" aria-label="CVE-2025-60858 on CVE.org">CVE.org</a><a href="https://cybermaya.in/posts/Post-47/" target="_blank" rel="noopener" aria-label="CVE-2025-60858 write-up">Write-up</a></span></li>
+        <li><span class="cve-id">CVE-2025-55581</span><span class="cve-vendor">D-Link</span><span class="cve-desc">Persistent root access via insecure watchdog handling in DCS-825L firmware, surviving reboots.</span><span class="cve-links"><a href="https://www.cve.org/CVERecord?id=CVE-2025-55581" target="_blank" rel="noopener" aria-label="CVE-2025-55581 on CVE.org">CVE.org</a><a href="https://cybermaya.in/posts/Post-42/" target="_blank" rel="noopener" aria-label="CVE-2025-55581 write-up">Write-up</a></span></li>
+        <li><span class="cve-id">CVE-2025-55582</span><span class="cve-vendor">D-Link</span><span class="cve-desc">Insecure file permissions in DCS-825L firmware enable local privilege escalation to root.</span><span class="cve-links"><a href="https://www.cve.org/CVERecord?id=CVE-2025-55582" target="_blank" rel="noopener" aria-label="CVE-2025-55582 on CVE.org">CVE.org</a><a href="https://cybermaya.in/posts/Post-43/" target="_blank" rel="noopener" aria-label="CVE-2025-55582 write-up">Write-up</a></span></li>
+        <li><span class="cve-id">CVE-2025-55583</span><span class="cve-vendor">D-Link</span><span class="cve-desc">Critical unauthenticated command injection in DIR-868L B1 allows remote root compromise.</span><span class="cve-links"><a href="https://www.cve.org/CVERecord?id=CVE-2025-55583" target="_blank" rel="noopener" aria-label="CVE-2025-55583 on CVE.org">CVE.org</a><a href="https://cybermaya.in/posts/Post-44/" target="_blank" rel="noopener" aria-label="CVE-2025-55583 write-up">Write-up</a></span></li>
+        <li><span class="cve-id">CVE-2025-45784</span><span class="cve-vendor">D-Link</span><span class="cve-desc">Hardcoded password logging in DPH-400S/SE firmware exposes sensitive credentials.</span><span class="cve-links"><a href="https://www.cve.org/CVERecord?id=CVE-2025-45784" target="_blank" rel="noopener" aria-label="CVE-2025-45784 on CVE.org">CVE.org</a><a href="https://cybermaya.in/posts/Post-37/" target="_blank" rel="noopener" aria-label="CVE-2025-45784 write-up">Write-up</a></span></li>
+        <li><span class="cve-id">CVE-2025-52363</span><span class="cve-vendor">Tenda</span><span class="cve-desc">Hardcoded root password in CP3 Pro firmware bypasses authentication entirely.</span><span class="cve-links"><a href="https://www.cve.org/CVERecord?id=CVE-2025-52363" target="_blank" rel="noopener" aria-label="CVE-2025-52363 on CVE.org">CVE.org</a><a href="https://cybermaya.in/posts/Post-39/" target="_blank" rel="noopener" aria-label="CVE-2025-52363 write-up">Write-up</a></span></li>
+        <li><span class="cve-id">CVE-2025-52364</span><span class="cve-vendor">Tenda</span><span class="cve-desc">Insecure Telnet startup via <code>eth.sh</code> in CP3 Pro firmware exposes an unencrypted root shell on port 23.</span><span class="cve-links"><a href="https://www.cve.org/CVERecord?id=CVE-2025-52364" target="_blank" rel="noopener" aria-label="CVE-2025-52364 on CVE.org">CVE.org</a><a href="https://cybermaya.in/posts/Post-40/" target="_blank" rel="noopener" aria-label="CVE-2025-52364 write-up">Write-up</a></span></li>
+      </ul>
 
-      <h3 class="subsection-title">Papers, patents &amp; hardware hacks</h3>
-      <div class="grid">
+      <div class="grid" style="margin-top:20px">
         <article class="card">
-          <h3>Research Papers</h3>
+          <p class="eyebrow">Publications</p>
           <ul>
-            <li>“Evaluating Shallow and Deep Networks for Ransomware Detection and Classification” – IEEE ICACCI 2017</li>
-            <li>“Understanding and Defending Crypto-ransomware” – ARPN Journal of Engineering and Applied Sciences</li>
-            <li>“An Information Security Scheme for Cloud-based Environment using 3DES Encryption Algorithm” – IJRDET</li>
+            <li>“Evaluating Shallow and Deep Networks for Ransomware Detection and Classification”, IEEE ICACCI 2017</li>
+            <li>“Understanding and Defending Crypto-ransomware”, ARPN Journal of Engineering and Applied Sciences</li>
+            <li>“An Information Security Scheme for Cloud-based Environment using 3DES Encryption Algorithm”, IJRDET</li>
           </ul>
-          <p class="more"><a href="https://orcid.org/0000-0002-7189-7500" target="_blank" rel="noopener">ORCID profile →</a></p>
+          <a class="more" href="https://orcid.org/0000-0002-7189-7500" target="_blank" rel="noopener">ORCID profile →</a>
         </article>
         <article class="card">
-          <h3>Patent (Application #201941042219)</h3>
-          <p>System &amp; Method for DNS Data Analysis (Indian Patent Office). Application published 23 Apr 2021; status: deemed withdrawn u/s 11b(4).</p>
+          <p class="eyebrow">Hardware teardown</p>
+          <h3>Air-purifier filter NFC tag reset</h3>
+          <p>Reverse-engineering the NFC “expiry” in an air-purifier filter: UID → SHA-1 → 4-byte password, and the NTAG APDU sequence that resets the usage counter.</p>
+          <a class="more" href="https://cybermaya.in/posts/Post-38/" target="_blank" rel="noopener">Read write-up →</a>
         </article>
         <article class="card">
-          <h3>Air-Purifier Filter Tag Reset</h3>
-          <p>A hands-on look at the NFC-based “expiry” mechanism in an air-purifier filter. The post reverse-engineers the tag (UID → SHA-1 → 4-byte password) and shows the NTAG APDU sequence used to reset the usage counter.</p>
-          <p class="links">
-            <a href="https://www.mi.com/in/product/xiaomi-smart-air-purifier-4/" target="_blank" rel="noopener" class="pill">Product</a>
-            <a href="https://cybermaya.in/posts/Post-38/" target="_blank" rel="noopener" class="pill">Write-up</a>
-          </p>
+          <p class="eyebrow">Patent application</p>
+          <h3>System &amp; Method for DNS Data Analysis</h3>
+          <p>Indian Patent Office, application #201941042219. Published 23 Apr 2021; status: deemed withdrawn u/s 11b(4).</p>
         </article>
       </div>
     </section>
 
-    <!-- ===== SECTION BREAK: Experience ===== -->
-    <section id="experience" aria-labelledby="experience-title">
-      <h2 class="section-title" id="experience-title">Experience</h2>
+    <!-- ===== Experience ===== -->
+    <section id="experience" class="wrap block" aria-labelledby="experience-title">
+      <p class="eyebrow">Experience</p>
+      <h2 class="h2" id="experience-title">From malware lab to leadership</h2>
       <div class="timeline">
-
-        <!-- Payatu (current) -->
-        <div class="titem">
-          <h3>Associate Vice President – Business Strategy &amp; Growth · Head of GRC · Data Protection Officer · Payatu Security Consulting</h3>
-          <small>Dec 2025 – Present · Pune, IN · Hybrid</small>
-          <p>
-            Driving business strategy and growth for Payatu Security Consulting, leading new initiatives, partnerships, and growth opportunities for the company.
-          </p>
-          <ul>
-            <li><strong>Head of GRC:</strong> Lead Payatu’s Governance, Risk &amp; Compliance team.</li>
-            <li><strong>Data Protection Officer:</strong> Appointed DPO for Payatu, responsible for the company’s data protection and privacy program.</li>
-          </ul>
+        <div class="role current">
+          <span class="when">Dec 2025 – now</span>
+          <div>
+            <h3>AVP, Business Strategy &amp; Growth · Payatu Security Consulting</h3>
+            <p class="also">Also Head of GRC · Data Protection Officer (DPO)</p>
+            <p>Driving business strategy and growth: new initiatives, partnerships and growth opportunities for the company. Pune, hybrid.</p>
+            <ul>
+              <li><strong>Head of GRC:</strong> lead Payatu’s Governance, Risk &amp; Compliance team.</li>
+              <li><strong>Data Protection Officer:</strong> appointed DPO, responsible for the company’s data protection and privacy program.</li>
+            </ul>
+          </div>
         </div>
-
-        <!-- Traboda -->
-        <div class="titem">
-          <h3>Head – Sales &amp; Business Development · Traboda CyberLabs Pvt. Ltd.</h3>
-          <small>Feb 2025 – Dec 2025 · India · Work from Anywhere</small>
-          <p>
-            Led sales, business development, and customer success for <strong>Traboda Arena</strong>, a cybersecurity CTF and talent assessment platform. The role bridged strategy and execution – positioning the product, building partnerships, and ensuring client success.
-          </p>
-          <ul>
-            <li>Expanded enterprise, university, and government adoption through consultative solution selling.</li>
-            <li>Built and managed a strong pipeline by engaging directly with customers to align their needs with the platform.</li>
-            <li>Collaborated closely with clients from onboarding to execution, improving customer experience and feedback loops.</li>
-            <li>Drove platform enhancements by translating client needs into actionable product improvements, with a focus on fairness and privacy-first design.</li>
-            <li>Strengthened market presence via partnerships, outreach, and thought leadership.</li>
-          </ul>
-          <p>
-            <em>Skills:</em> New Business Development · Strategic BD · B2B Sales · Cross-functional Leadership · Stakeholder Management
-          </p>
+        <div class="role">
+          <span class="when">Feb – Dec 2025</span>
+          <div>
+            <h3>Head of Sales &amp; Business Development · Traboda CyberLabs</h3>
+            <p>Led sales, business development and customer success for Traboda Arena, a CTF and talent-assessment platform, expanding adoption across enterprises, universities and government, and turning client needs into product improvements.</p>
+          </div>
         </div>
-
-        <!-- Accenture -->
-        <div class="titem">
-          <h3>Management Consultant · Accenture Strategy &amp; Consulting</h3>
-          <small>Aug 2024 – Feb 2025 · Pune, IN · Hybrid</small>
-          <p>
-            Led cybersecurity compliance walkthroughs for Fortune 500 clients and developed scalable compliance frameworks integrating ISO 27001 and ISO 21434, accelerating audit readiness by ~20%.
-          </p>
-          <ul>
-            <li>Ensured ISO 27001/27701/22301 alignment across digital transformation initiatives, embedding security-by-design and reducing compliance risk.</li>
-            <li>Supported client teams in achieving audit readiness and closing compliance gaps.</li>
-            <li>Advised internal teams on security architecture reviews for new assets.</li>
-            <li>Streamlined documentation processes, reducing manual effort by 15% and improving audit efficiency.</li>
-          </ul>
-          <p>
-            <em>Skills:</em> Digital Transformation · ISO 21434 · Governance, Risk &amp; Compliance (GRC)
-          </p>
+        <div class="role">
+          <span class="when">Aug 2024 – Feb 2025</span>
+          <div>
+            <h3>Management Consultant · Accenture Strategy &amp; Consulting</h3>
+            <p>Led compliance walkthroughs for Fortune 500 clients and built frameworks integrating ISO 27001 and ISO 21434, accelerating audit readiness by about 20% and cutting manual documentation effort by 15%.</p>
+          </div>
         </div>
-
-        <!-- Payatu -->
-        <div class="titem">
-          <h3>Senior Pre-sales Engineer · Payatu Security Consulting</h3>
-          <small>Oct 2021 – Aug 2024 · Pune, IN · Hybrid</small>
-          <p>
-            Served as a bridge between clients and technical teams, translating cybersecurity requirements into practical solutions and overseeing compliance-focused engagements from presales through delivery.
-          </p>
-          <ul>
-            <li>Crafted tailored security solutions aligned with client business objectives, with pre-sales demos, proposals, and technical enablement.</li>
-            <li>Drafted contracts, SOWs, and MSAs with rigorous compliance clauses.</li>
-            <li>Key player in maintaining Payatu’s ISO 27001 accreditation; supported ISO 27001 &amp; ISO 9001 certifications via audits, process improvements, and training.</li>
-            <li>Drove recurring business through a reputation for trusted, standards-aligned solutions.</li>
-            <li>Contributed to talent acquisition by screening and interviewing candidates.</li>
-          </ul>
-          <p>
-            <strong>Awards:</strong> Wall of Fame (Mar 2024), Service Excellence (Jan &amp; Jun 2023)
-            <br>
-            <em>Skills:</em> Pre-sales · ISO 27001 Lead Auditor · GRC · Technical Consulting
-          </p>
+        <div class="role">
+          <span class="when">Oct 2021 – Aug 2024</span>
+          <div>
+            <h3>Senior Pre-sales Engineer · Payatu Security Consulting</h3>
+            <p>Bridged clients and technical teams from presales through delivery: tailored solutions, contracts, SOWs and MSAs, and a key role in Payatu’s ISO 27001 accreditation. Wall of Fame (Mar 2024), Service Excellence (Jan &amp; Jun 2023).</p>
+          </div>
         </div>
-
-        <!-- Zacco -->
-        <div class="titem">
-          <h3>Pre-sales Architect / Strategic Account Associate / Security Analyst · Zacco Cybersecurity</h3>
-          <small>Jan 2017 – Sep 2021 · Pune &amp; Coimbatore, IN</small>
-          <p>
-            Grew from analyst to client-facing strategist over 4+ years, contributing to technical, strategic, and compliance initiatives for clients in India and the Middle East &amp; Africa.
-          </p>
-          <ul>
-            <li><strong>Security Analyst (2017–2021):</strong> Conducted malware analysis, breach investigations, red teaming, and ransomware research. Delivered client workshops and ISO 27001 security awareness training on malware, ransomware, and security best practices.</li>
-            <li><strong>Strategic Account Associate (2018–2021):</strong> Managed client relationships, proposals, and bid management; developed compliance-centric technical and sales documentation.</li>
-            <li><strong>Pre-sales Architect (Jul–Sep 2021):</strong> Designed and implemented an Integrated Management System (ISO 27001, 27701, 22301) and aligned services with client needs.</li>
-          </ul>
-          <p>
-            <em>Skills:</em> Malware Analysis · VAPT · Red Teaming · Proposal Writing · Customer Engagement
-          </p>
+        <div class="role">
+          <span class="when">Jan 2017 – Sep 2021</span>
+          <div>
+            <h3>Security Analyst → Pre-sales Architect · Zacco Cybersecurity</h3>
+            <p>Malware analysis, breach investigations, red teaming and ransomware research; then client relationships, proposals and bids across India and MEA; and finally an integrated ISO 27001 / 27701 / 22301 management system.</p>
+          </div>
         </div>
-
       </div>
-    </section>
 
-    <!-- ===== SECTION BREAK: Talks ===== -->
-    <section id="talks" aria-labelledby="talks-title">
-      <h2 class="section-title" id="talks-title">Talks &amp; Workshops</h2>
-      <p class="muted" style="margin-top:0">Spoken at InCTF 2019, ISACA Coimbatore 2018 and Rathinam College 2017, and a frequent speaker on APTs, data breaches and malware analysis.</p>
       <div class="grid">
         <article class="card">
-          <h3>Understanding Nation-State Sponsored APT Attacks</h3>
-          <p>Deep insight into Advanced Persistent Threats through a case study of a nation-state cyber-attack: the investigation approach, its outcome, and key takeaways.</p>
+          <p class="eyebrow">Education</p>
+          <p><strong style="color:var(--ink)">M.Tech, Cyber Security Systems &amp; Networks</strong><br>Amrita Vishwa Vidyapeetham (Amritapuri), 2015–2017. Thesis: Detecting Ransomware Using Deep Learning.</p>
+          <p><strong style="color:var(--ink)">B.E., Computer Science &amp; Engineering</strong><br>P.R. Patil College of Engineering &amp; Technology, Amravati University, 2010–2015.</p>
         </article>
         <article class="card">
-          <h3>Starting Your Career in Malware Analysis – How It Started for Me</h3>
-          <p>How I got into malware analysis: where I started, what I referred to, and how you can start your own career in the field.</p>
-        </article>
-        <article class="card">
-          <h3>My Journey into Vibe Coding and My First Vibe-Coded Project</h3>
-          <p>The story of building my first vibe-coded project: where I started, what I referred to, and how you can start building with AI-assisted coding.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===== SECTION BREAK: Education ===== -->
-    <section id="education" aria-labelledby="education-title">
-      <h2 class="section-title" id="education-title">Education &amp; Certifications</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>M.Tech – Cyber Security Systems &amp; Networks</h3>
-          <p>Amrita Vishwa Vidyapeetham (Amritapuri Campus), 2015–2017. Thesis: Detecting Ransomware Using Deep Learning.</p>
-        </article>
-        <article class="card">
-          <h3>B.E. – Computer Science &amp; Engineering</h3>
-          <p>P.R. Patil College of Engineering &amp; Technology, Amravati University, 2010–2015. Project: 3DES Encryption for Cloud Security.</p>
-        </article>
-        <article class="card">
-          <h3>Certifications</h3>
+          <p class="eyebrow">Certifications</p>
           <ul>
             <li>DSCI Certified Data Protection Officer (DCDPO)</li>
             <li>ISC2 Certified in Cybersecurity (CC)</li>
@@ -516,28 +361,39 @@
       </div>
     </section>
 
-    <!-- ===== SECTION BREAK: Contact ===== -->
-    <section id="contact" aria-labelledby="contact-title">
-      <h2 class="section-title" id="contact-title">Contact</h2>
-      <div class="card">
-        <p>LinkedIn: <a href="https://www.linkedin.com/in/shaunakganorkar/" target="_blank" rel="noopener">/in/shaunakganorkar</a></p>
-        <p>GitHub: <a href="https://github.com/shaunakganorkar" target="_blank" rel="noopener">@shaunakganorkar</a></p>
-        <p>Blog: <a href="https://www.cybermaya.in" target="_blank" rel="noopener">cybermaya.in</a></p>
+    <!-- ===== Talks ===== -->
+    <section id="talks" class="wrap block" aria-labelledby="talks-title" style="padding-bottom:96px">
+      <p class="eyebrow">Speaking</p>
+      <h2 class="h2" id="talks-title">Talks &amp; workshops</h2>
+      <p class="lead">Spoken at InCTF 2019, ISACA Coimbatore 2018 and Rathinam College 2017, and a frequent speaker on APTs, data breaches and malware analysis.</p>
+      <div class="grid" style="margin-top:32px">
+        <article class="card"><h3>Inside a nation-state APT attack</h3><p>A case study of a state-sponsored intrusion: the investigation approach, its outcome and the key takeaways.</p></article>
+        <article class="card"><h3>Starting a career in malware analysis</h3><p>How I got into the field, what I learned from, and a practical path for anyone starting out.</p></article>
+        <article class="card"><h3>Vibe coding my first project</h3><p>Building a first AI-assisted project from zero: where I started, what I used, and how you can start too.</p></article>
       </div>
     </section>
   </main>
 
-  <!-- ========== Footer ========== -->
-  <footer>
-    <div class="container footer-inner">
+  <!-- ========== Contact + Footer ========== -->
+  <footer id="contact" class="dark" aria-labelledby="contact-title">
+    <div class="wrap contact">
+      <div style="flex:1 1 480px;min-width:0">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title">Let’s talk security, compliance or a partnership.</h2>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="https://www.linkedin.com/in/shaunakganorkar/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/shaunakganorkar" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.cybermaya.in" target="_blank" rel="noopener">CyberMaya</a>
+      </div>
+    </div>
+    <div class="wrap footer">
       <span>© <span id="year">2026</span> Shaunak Ganorkar</span>
       <span>Built with GitHub Pages</span>
     </div>
   </footer>
 
-  <!-- ========== Tiny JS ========== -->
   <script>
-    // year stamp
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
